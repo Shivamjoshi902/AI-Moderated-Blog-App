@@ -122,24 +122,7 @@ const Header = () => {
                         >code</motion.h1>
                     </NavLink>
 
-                    <div className="flex gap-5 font-semibold">
 
-
-
-                        <div className="flex gap-1 text-sm items-center">
-                            <span><CgUserlane size={20} className={`${location.pathname === '/about' && 'text-blue-00'}`} /></span>
-                            <NavLink className={` ${location.pathname === '/about' && 'border-b-2 border-blue-600 text-blue-400'}`} to={'/about'}>
-                                <motion.p
-                                    initial={{ y1: 1000 }}
-                                    animate={{ y: [-20, 0] }}
-                                    transition={{
-                                        duration: 1,
-                                        delay: 0
-                                    }}>About
-                                </motion.p>
-                            </NavLink>
-                        </div>
-                    </div>
 
                     <div className="flex items-center relative">
 
@@ -292,10 +275,7 @@ const Header = () => {
 
                     <div className=" md:hidden flex flex-col justify-center w-full items-center py-10 gap-5">
 
-                        <div className="flex items-center gap-1">
-                            <span><CgUserlane size={20} className={`${location.pathname === '/about' && 'text-blue-600'}`} /></span>
-                            <NavLink to={'/about'} className={`${location.pathname === '/about' && 'border-b-2 border-blue-600 text-blue-600'}`} onClick={() => setToggleNavBtn(!toggleNavBtn)}>About me</NavLink>
-                        </div>
+
 
                         {!user &&
 

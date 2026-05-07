@@ -6,7 +6,6 @@ import BlogLoader from '../assests/blogSpinner/BlogLoader';
 import { MdUpdate } from "react-icons/md";
 import { MdDateRange } from "react-icons/md";
 import { BiCategoryAlt } from "react-icons/bi";
-import GithubCard from '../components/GithubCard';
 import CommentCard from '../components/CommentCard';
 import RecentBlog from '../components/RecentBlog';
 
@@ -80,7 +79,7 @@ const ShowBlog = () => {
 
                             <div className="pt-10 lg:w-[60%] sm:w-[80%] w-[85%] md:w-[50%] m-auto">
 
-                                <h1 className='text-2xl md:text-4xl font-semibold text-center hover:-translate-y-1 hover:cursor-not-allowed transition-all peer-hover:'>{slug && slug.slug}</h1>
+                                <h1 className='text-2xl md:text-4xl font-semibold text-center hover:-translate-y-1 hover:cursor-not-allowed transition-all peer-hover:'>{slug && slug.blogTitle}</h1>
 
                                 <div className='flex justify-center w-full my-10'>
 
@@ -113,12 +112,6 @@ const ShowBlog = () => {
                                         className={`blog-content py-10  w-full max-w-[370px] text-justify md:max-w-3xl overflow-x-auto px-3 rounded-md `}>
                                     </div>
 
-
-                                    {/* Github Card */}
-                                    <div className="">
-                                        <GithubCard />
-                                    </div>
-
                                     {/* Comment Card  */}
 
                                     <div className="">
@@ -141,10 +134,10 @@ const ShowBlog = () => {
 
                 <div className="gap-5  justify-center grid md:grid-cols-2 lg:grid-cols-3 md:w-[80%] lg:-[70%] w-[90%] m-auto">
                     {
-                        limitBlogs && limitBlogs.map((value, index) => {
+                        limitBlogs && limitBlogs.map((value) => {
                             return (
-                                <div className="flex">
-                                    <RecentBlog key={index} blogs={value} />
+                                <div className="flex" key={value._id}>
+                                    <RecentBlog blogs={value} />
                                 </div>
                             )
                         })

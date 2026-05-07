@@ -9,7 +9,7 @@ import { MdPostAdd } from "react-icons/md";
 import { FaUsersCog } from "react-icons/fa";
 import { FaRegCommentDots } from "react-icons/fa6";
 import { PiChartPieSliceFill } from "react-icons/pi";
-
+import { MdBlock } from "react-icons/md";
 
 
 const DashboardSidebar = () => {
@@ -105,6 +105,28 @@ const DashboardSidebar = () => {
                     <NavLink to={`?tab=comments`} className={`flex transition-all   justify-center gap-1 items-center  ${tab === 'comments' && 'bg-zinc-700 mx-3 text-white rounded-md py-1 '}`}>
                         <span><FaRegCommentDots size={20} /></span>
                         <span>Comments</span>
+                    </NavLink>
+                }
+
+                {
+                    user && user.isAdmin
+                    &&
+                    <NavLink
+                        to={`?tab=blocklist`}
+                        className={`flex transition-all justify-center gap-1 items-center ${
+                            tab === 'blocklist'
+                            && 'bg-zinc-700 mx-3 text-white rounded-md py-1'
+                        }`}
+                    >
+
+                        <span>
+                            <MdBlock size={20} />
+                        </span>
+
+                        <span>
+                            Blocklist
+                        </span>
+
                     </NavLink>
                 }
 

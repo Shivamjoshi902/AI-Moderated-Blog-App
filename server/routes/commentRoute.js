@@ -2,14 +2,14 @@ import express from "express";
 const commentRouter = express.Router();
 import { addComment, getComment, likeTheComment, deleteComment, editComment, getAllComments } from "../controller/commentController.js";
 import verifyUserMiddleware from "../middleware/verifyUserMiddleware.js";
-
-
+import blocklistMiddleware from '../middleware/blocklistMiddleware.js';
+import toxicityMiddleware from '../middleware/toxicityMiddleware.js';
 
 
 
 
 commentRouter
-    .post('/add-comment', verifyUserMiddleware, addComment)
+    .post('/add-comment', verifyUserMiddleware, blocklistMiddleware, toxicityMiddleware, addComment)
     .get('/get-comment/:blogId', getComment)
     .put('/like-the-comment/:commentId', verifyUserMiddleware, likeTheComment)
     .delete('/delete-comment/:commentId', verifyUserMiddleware, deleteComment)

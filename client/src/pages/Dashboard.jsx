@@ -6,6 +6,7 @@ import AllBlogs from '../components/AllBlogs';
 import AllUsers from "../components/AllUsers";
 import AllComments from "../components/AllComments";
 import DashBaordComp from "../components/DashBaordComp";
+import BlocklistManager from "../components/BlocklistManager";
 
 const Dashboard = () => {
 
@@ -55,6 +56,10 @@ const Dashboard = () => {
 
                 <div className={`${tab === 'comments' && 'flex w-full'}`}>
                     {tab === 'comments' && <AllComments />}
+                </div>
+
+                <div className={`${tab === 'blocklist' && 'flex w-full'}`}>
+                    {tab === 'blocklist' && <BlocklistManager />}
                 </div>
             </div>
         </>

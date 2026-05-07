@@ -87,11 +87,101 @@ const DashBaordComp = () => {
 
 
     return (
-        <>
-            <div className="">
-                <h1>Dashboard component</h1>
+        <div className="w-full min-h-screen p-6">
+
+            <h1 className="text-3xl font-bold mb-8">
+                Admin Dashboard
+            </h1>
+
+            {/* Stats Cards */}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                <div className="border rounded-xl p-5 shadow-sm">
+                    <h2 className="text-lg font-semibold">
+                        Total Users
+                    </h2>
+
+                    <p className="text-3xl font-bold mt-3">
+                        {totalUsers}
+                    </p>
+
+                    <p className="text-sm text-gray-500 mt-2">
+                        +{lastMonthUsers} this month
+                    </p>
+                </div>
+
+                <div className="border rounded-xl p-5 shadow-sm">
+                    <h2 className="text-lg font-semibold">
+                        Total Blogs
+                    </h2>
+
+                    <p className="text-3xl font-bold mt-3">
+                        {totalBlogPosts}
+                    </p>
+
+                    <p className="text-sm text-gray-500 mt-2">
+                        +{lastMonthPosts} this month
+                    </p>
+                </div>
+
+                <div className="border rounded-xl p-5 shadow-sm">
+                    <h2 className="text-lg font-semibold">
+                        Total Comments
+                    </h2>
+
+                    <p className="text-3xl font-bold mt-3">
+                        {totalComments}
+                    </p>
+
+                    <p className="text-sm text-gray-500 mt-2">
+                        +{lastMonthComments} this month
+                    </p>
+                </div>
+
             </div>
-        </>
+
+            {/* Recent Blogs */}
+
+            <div className="mt-10">
+
+                <h2 className="text-2xl font-semibold mb-5">
+                    Recent Blogs
+                </h2>
+
+                <div className="grid gap-4">
+
+                    {
+                        blogsData &&
+                        blogsData.map((blog) => {
+
+                            return (
+
+                                <div
+                                    key={blog._id}
+                                    className="border rounded-lg p-4 flex justify-between items-center"
+                                >
+
+                                    <div>
+                                        <h3 className="font-semibold text-lg">
+                                            {blog.blogTitle}
+                                        </h3>
+
+                                        <p className="text-sm text-gray-500">
+                                            {blog.blogCategory}
+                                        </p>
+                                    </div>
+
+                                </div>
+                            );
+                        })
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
     )
 }
 

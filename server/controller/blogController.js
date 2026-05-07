@@ -141,7 +141,8 @@ export const updateBlog = asyncHandler(async (req, res, next) => {
                 blogTitle: req.body.blogTitle,
                 blogCategory: req.body.blogCategory,
                 blogImgFile: req.body.blogImgFile,
-                blogBody: req.body.blogBody
+                blogBody: req.body.blogBody,
+                slug: req.body.blogTitle.trim().toLowerCase().replace(/\s+/g, '-')
             }
         }, { new: true })
 

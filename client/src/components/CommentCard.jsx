@@ -86,8 +86,14 @@ const CommentCard = ({ blogId }) => {
             }
             setLoading(false);
         } catch (error) {
+
             setLoading(false);
-            toast.error('An error occured while adding new comments!');
+
+            toast.error(
+                error.response?.data?.message ||
+                'Failed to add comment'
+            );
+
             console.log(error);
         }
     };
@@ -281,7 +287,7 @@ const CommentCard = ({ blogId }) => {
                     :
                     comments.map((value, index) => {
                         return (
-                            <div className="" key={index}>
+                            <div className="" key={value._id}>
                                 <UserComment comments={value} likeTheComment={likeTheComment} updateComment={updateComment} deleteComment={deleteComment} />
                             </div>
                         )

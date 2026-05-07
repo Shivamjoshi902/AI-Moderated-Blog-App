@@ -2,7 +2,7 @@ import commentModel from "../model/commentModel.js";
 import errorHandler from "../utils/errorHandler.js";
 import asyncHandler from 'express-async-handler';
 import userModel from '../model/userModel.js';
-
+import checkToxicity from '../utils/checkToxicity.js';
 
 
 // POST API : add comment - 

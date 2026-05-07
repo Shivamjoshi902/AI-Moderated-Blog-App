@@ -1,20 +1,32 @@
 import { useSelector } from 'react-redux';
 
-
 const Footer = () => {
-
 
     const { theme } = useSelector((state) => state.themeSliceApp);
 
     return (
-        <>
-            <footer className={`border-t md:gap-2 py-6 text-xs md:text-base  flex md:flex-row flex-col justify-center items-center ${theme === 'dark' ? ' border-gray-700' : ' border-gray-100  '}`}>
+        <footer
+            className={`border-t py-6 mt-10 ${
+                theme === 'dark'
+                    ? 'border-gray-700'
+                    : 'border-gray-200'
+            }`}
+        >
 
-                <p className=''>Made with love by <span className='text-blue-400 font-semibold'>Rakesh Kumar Parida</span></p>
-                <p className='md:my-0 mt-2'>@ Copyright All rights reserved</p>
+            <div className="flex flex-col md:flex-row items-center justify-between w-[90%] md:w-[80%] mx-auto gap-3">
 
-            </footer>
-        </>
-    )
-}
-export default Footer
+                <h1 className="text-lg font-semibold">
+                    DraftCode
+                </h1>
+
+                <p className="text-sm text-gray-500 text-center">
+                    © 2026 DevBlog. All rights reserved.
+                </p>
+
+            </div>
+
+        </footer>
+    );
+};
+
+export default Footer;
